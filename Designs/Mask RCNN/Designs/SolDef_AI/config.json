@@ -1,0 +1,74 @@
+{
+  "PROJECT": {
+    "name": "SolderingDefectDetection",
+    "version": "1.0",
+    "description": "Mask R-CNN for soldering defect detection on PCBs"
+  },
+  "DATASET": {
+    "labeled_dir": "./Labeled",
+    "dataset_dir": "./Dataset",
+    "annotations_dir": "./annotations",
+    "train_split": 0.8,
+    "num_classes": 2,
+    "classes": ["no_good", "good"]
+  },
+  "MODEL": {
+    "name": "mask_rcnn_R_50_FPN",
+    "backbone": "ResNet50",
+    "pretrained": true,
+    "num_classes": 2,
+    "roi_heads": {
+      "num_classes": 2,
+      "score_thresh_test": 0.5,
+      "nms_thresh_test": 0.5
+    }
+  },
+  "TRAINING": {
+    "device": "cuda",
+    "batch_size": 4,
+    "num_workers": 4,
+    "max_iterations": 10000,
+    "learning_rate": 0.00025,
+    "weight_decay": 0.0001,
+    "lr_schedule": {
+      "steps": [5000, 8000],
+      "gamma": 0.1
+    },
+    "warmup": {
+      "enabled": true,
+      "iterations": 500
+    },
+    "checkpoint_period": 500,
+    "eval_period": 500
+  },
+  "AUGMENTATION": {
+    "enabled": true,
+    "flip": {
+      "enabled": true,
+      "prob": 0.5
+    },
+    "rotation": {
+      "enabled": true,
+      "angle": 15
+    },
+    "brightness": {
+      "enabled": true,
+      "range": [0.8, 1.2]
+    },
+    "contrast": {
+      "enabled": true,
+      "range": [0.8, 1.2]
+    }
+  },
+  "INFERENCE": {
+    "score_threshold": 0.5,
+    "nms_threshold": 0.5,
+    "max_detections": 100
+  },
+  "OUTPUT": {
+    "output_dir": "./output",
+    "models_dir": "./models",
+    "save_visualizations": true,
+    "save_predictions": true
+  }
+}
